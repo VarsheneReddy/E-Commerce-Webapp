@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopHub - Modern E-Commerce</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+  
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Your Ultimate Shopping Destination</h1>
+        <p>Premium Electronics & Sports Equipment at Amazing Prices</p>
+        <div class="hero-features">
+          <div class="feature-item">
+            <span class="feature-icon">🚚</span>
+            <span>Free Shipping</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">💳</span>
+            <span>Secure Payment</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">⚡</span>
+            <span>Fast Delivery</span>
+          </div>
+        </div>
+        <a href="#products" class="btn btn-primary btn-hero">Shop Now</a>
+      </div>
+    </section>
+
+    <!-- Category Filter -->
+    <section class="category-filter">
+      <div class="container">
+        <div class="filter-buttons">
+          <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+          <button class="filter-btn" onclick="filterProducts('Electronics')">Electronics</button>
+          <button class="filter-btn" onclick="filterProducts('Sports')">Sports</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+      <div class="container">
+        <h2>Featured Products</h2>
+        <div class="products-grid">
+          <% products.forEach(product => { %>
+            <div class="product-card" data-category="<%= product.category %>">
+              <a href="/product/<%= product.id %>" class="product-link">
+                <div class="product-image">
+                  <img src="<%= product.image %>" alt="<%= product.name %>">
+                </div>
+                <div class="product-info">
+                  <h3><%= product.name %></h3>
+                  <span class="price">₹<%= product.price.toLocaleString('en-IN') %></span>
+                </div>
+              </a>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+  
+  <script src="/js/main.js"></script>
+</body>
+</html>

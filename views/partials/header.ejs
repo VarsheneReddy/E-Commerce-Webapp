@@ -1,0 +1,26 @@
+<header>
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="/" class="logo">ShopHub</a>
+      
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#products">Products</a>
+        
+        <% if (user) { %>
+          <span class="user-name">Hi, <%= user.name %></span>
+          <a href="/logout">Logout</a>
+        <% } else { %>
+          <a href="/login">Login</a>
+        <% } %>
+        
+        <a href="/cart" class="cart-link">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M9 2L7 6H3L6 20H18L21 6H17L15 2H9Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Cart
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>
